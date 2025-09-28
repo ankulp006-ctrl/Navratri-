@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Navratri Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0033, #0d001a);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Landing Screen Styles */
+        #landing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(135deg, #1a0033, #0d001a);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .landing-text {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ff99, #ffcc00);
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 4s ease infinite, zoomInOut 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            padding: 0 20px;
+        }
+
+        .reveal-button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff00cc, 0 0 40px #3333ff;
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .reveal-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #ff00cc, 0 0 60px #3333ff;
+        }
+
+        /* Main Celebration Page Styles */
+        #celebration-screen {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 2vh 5vw;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .section {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        .navratri-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ff99);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: discoLights 5s linear infinite, titleGlow 3s ease-in-out infinite;
+            padding: 10px 20px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .navratri-image {
+            width: 90%;
+            max-width: 600px;
+            max-height: 50vh;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.5), 0 0 60px rgba(51, 51, 255, 0.3);
+            animation: imagePulse 4s ease-in-out infinite, shadowShift 6s linear infinite;
+            margin: 1rem 0;
+        }
+
+        .greeting-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 2px solid #ff00cc;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+            max-width: 90%;
+            animation: greetingGlow 4s ease-in-out infinite;
+            width: 100%;
+        }
+
+        .greeting-text {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .name-highlight {
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff00cc, #3333ff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: nameGlow 3s ease-in-out infinite, nameZoom 4s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .message-text {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            width: 90%;
+            max-width: 600px;
+            gap: 20px;
+            margin: 2rem 0;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 2px solid #00ff99;
+        }
+
+        .input-field {
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid #00ff99;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            border-color: #ff00cc;
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.7);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .action-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            min-width: 200px;
+        }
+
+        .gift-button {
+            background: linear-gradient(45deg, #ff9900, #ffcc00);
+            color: #1a0033;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.7);
+            animation: bouncePulse 2s infinite;
+        }
+
+        .share-button {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.7);
+        }
+
+        .action-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* About Navratri Section */
+        .about-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 2rem 0;
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid rgba(255, 0, 204, 0.3);
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #ff00cc, #3333ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Celebration Effects */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff00cc;
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: confettiFall linear forwards;
+            z-index: 5;
+        }
+
+        .flower {
+            position: fixed;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            animation: flowerFall linear forwards, flowerSway 4s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .balloon {
+            position: fixed;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: balloonFloat linear forwards, balloonFlicker 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.3);
+            width: 100%;
+            border-top: 1px solid rgba(255, 0, 204, 0.3);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px #ff00cc, 0 0 40px #3333ff; }
+            50% { box-shadow: 0 0 30px #ff00cc, 0 0 60px #3333ff; }
+            100% { box-shadow: 0 0 20px #ff00cc, 0 0 40px #3333ff; }
+        }
+
+        @keyframes discoLights {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff; }
+            50% { text-shadow: 0 0 20px #ff00cc, 0 0 40px #3333ff; }
+            100% { text-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff; }
+        }
+
+        @keyframes imagePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shadowShift {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 204, 0.5), 0 0 60px rgba(51, 51, 255, 0.3); }
+            33% { box-shadow: 0 0 30px rgba(51, 51, 255, 0.5), 0 0 60px rgba(0, 255, 153, 0.3); }
+            66% { box-shadow: 0 0 30px rgba(0, 255, 153, 0.5), 0 0 60px rgba(255, 0, 204, 0.3); }
+            100% { box-shadow: 0 0 30px rgba(255, 0, 204, 0.5), 0 0 60px rgba(51, 51, 255, 0.3); }
+        }
+
+        @keyframes greetingGlow {
+            0% { box-shadow: 0 0 20px rgba(255, 0, 204, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 204, 0.7); }
+            100% { box-shadow: 0 0 20px rgba(255, 0, 204, 0.5); }
+        }
+
+        @keyframes nameGlow {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes nameZoom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bouncePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flowerFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flowerSway {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0px); }
+        }
+
+        @keyframes balloonFloat {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes balloonFlicker {
+            0% { opacity: 0.8; }
+            50% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .landing-text {
+                font-size: 2rem;
+            }
+            
+            .navratri-title {
+                font-size: 2.5rem;
+            }
+            
+            .greeting-text {
+                font-size: 1.5rem;
+            }
+            
+            .message-text {
+                font-size: 1.2rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .input-section {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .about-section {
+                padding: 20px;
+            }
+            
+            .about-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .navratri-title {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .navratri-image {
+                max-height: 40vh;
+            }
+            
+            .greeting-container {
+                padding: 20px;
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen">
+        <div class="landing-text">Special Navratri Message Waiting For You</div>
+        <button class="reveal-button" id="reveal-btn">Click to Reveal</button>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div id="celebration-screen">
+        <div class="section">
+            <h1 class="navratri-title">जय माता दी </h1>
+            
+            <img src="navratri.gif" alt="Navratri Celebration" class="navratri-image" id="navratri-gif">
+            
+            <div class="greeting-container">
+                <div class="greeting-text">
+                    <span id="name-display" class="name-highlight">Someone</span> कि तरफ से :
+                </div>
+                <div class="message-text" id="message-display">आपको अंतिम नवरात्रि की बहुत बहुत बधाई</div>
+            </div>
+        </div>
+        <script type="text/javascript">
+	atOptions = {
+		'key' : '7b98cc5d6c6b34adee3bf6fc17116e3d',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7b98cc5d6c6b34adee3bf6fc17116e3d/invoke.js"></script>
+        <div class="section">
+            <div class="input-section">
+                <input type="text" class="input-field" id="name-input" placeholder="Enter your name">
+                <textarea class="input-field" id="message-input" placeholder="Type your message" rows="4"></textarea>
+                
+                <div class="button-container">
+                    <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+                    <a href="https://amzn.to/4nVMADG" target="_blank" class="action-button gift-button">
+                        🎁 Special Navratri Gifts 🎁 
+                    </a>
+                    <button class="action-button share-button" id="share-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Share via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="about-section">
+                <h2 class="about-title">About Navratri</h2>
+                <div class="about-content">
+                    <p>Navratri is a nine-night Hindu festival dedicated to the worship of the Goddess Durga. Each day is associated with an incarnation of the goddess:</p>
+                    <br>
+                    <p>• Day 1: Shailaputri - Daughter of the Mountains</p>
+                    <p>• Day 2: Brahmacharini - The Ascetic</p>
+                    <p>• Day 3: Chandraghanta - The Bell-Shaped Moon</p>
+                    <p>• Day 4: Kushmanda - The Cosmic Egg</p>
+                    <p>• Day 5: Skandamata - Mother of Skanda</p>
+                    <p>• Day 6: Katyayani - Daughter of Sage Katyayana</p>
+                    <p>• Day 7: Kalaratri - The Night of Death</p>
+                    <p>• Day 8: Mahagauri - The Extremely Fair</p>
+                    <p>• Day 9: Siddhidatri - The Granter of Supernatural Powers</p>
+                    <br>
+                    <p>Navratri is celebrated with fasting, prayer, and traditional dances like Garba and Dandiya Raas. It symbolizes the victory of good over evil.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-text">Made By ❤️ Ankul | Wishing you a blessed festival!</div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="navratri-music" loop>
+        <source src="navratri.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // DOM Elements
+        const landingScreen = document.getElementById('landing-screen');
+        const celebrationScreen = document.getElementById('celebration-screen');
+        const revealButton = document.getElementById('reveal-btn');
+        const navratriMusic = document.getElementById('navratri-music');
+        const nameInput = document.getElementById('name-input');
+        const messageInput = document.getElementById('message-input');
+        const nameDisplay = document.getElementById('name-display');
+        const messageDisplay = document.getElementById('message-display');
+        const shareButton = document.getElementById('share-btn');
+        const navratriGif = document.getElementById('navratri-gif');
+
+        // Celebration effects containers
+        const confettiContainer = document.createElement('div');
+        const flowerContainer = document.createElement('div');
+        const balloonContainer = document.createElement('div');
+        
+        // Set up containers
+        confettiContainer.style.position = 'fixed';
+        confettiContainer.style.top = '0';
+        confettiContainer.style.left = '0';
+        confettiContainer.style.width = '100%';
+        confettiContainer.style.height = '100%';
+        confettiContainer.style.pointerEvents = 'none';
+        confettiContainer.style.zIndex = '5';
+        
+        flowerContainer.style.position = 'fixed';
+        flowerContainer.style.top = '0';
+        flowerContainer.style.left = '0';
+        flowerContainer.style.width = '100%';
+        flowerContainer.style.height = '100%';
+        flowerContainer.style.pointerEvents = 'none';
+        flowerContainer.style.zIndex = '5';
+        
+        balloonContainer.style.position = 'fixed';
+        balloonContainer.style.top = '0';
+        balloonContainer.style.left = '0';
+        balloonContainer.style.width = '100%';
+        balloonContainer.style.height = '100%';
+        balloonContainer.style.pointerEvents = 'none';
+        balloonContainer.style.zIndex = '5';
+        
+        document.body.appendChild(confettiContainer);
+        document.body.appendChild(flowerContainer);
+        document.body.appendChild(balloonContainer);
+
+        // Flower emojis for falling effect
+        const flowers = ['🌸', '🌺', '💮', '🏵️', '🌻', '🌼', '🌷', '🥀', '🌹'];
+
+        // Initialize with URL parameters if available
+        function initializeFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            const msg = urlParams.get('msg');
+            
+            if (name) {
+                nameInput.value = name;
+                nameDisplay.textContent = name;
+            }
+            
+            if (msg) {
+                messageInput.value = msg;
+                messageDisplay.textContent = msg;
+            }
+        }
+
+        // Update greeting display
+        function updateGreeting() {
+            const name = nameInput.value.trim() || 'Someone';
+            const message = messageInput.value.trim() || 'आपको अंतिम नवरात्रि की बहुत बहुत बधाई';
+            
+            nameDisplay.textContent = name;
+            messageDisplay.textContent = message;
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            
+            // Random position and color
+            const left = Math.random() * 100;
+            const colors = ['#ff00cc', '#3333ff', '#00ff99', '#ffcc00', '#ff9900'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            confetti.style.left = `${left}%`;
+            confetti.style.background = color;
+            confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            
+            confettiContainer.appendChild(confetti);
+            
+            // Remove confetti after animation completes
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.parentNode.removeChild(confetti);
+                }
+            }, 5000);
+        }
+
+        // Create falling flower effect
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            
+            // Random position and flower type
+            const left = Math.random() * 100;
+            const flowerType = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            flower.textContent = flowerType;
+            flower.style.left = `${left}%`;
+            flower.style.fontSize = `${Math.random() * 1 + 1.5}rem`;
+            flower.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            
+            flowerContainer.appendChild(flower);
+            
+            // Remove flower after animation completes
+            setTimeout(() => {
+                if (flower.parentNode) {
+                    flower.parentNode.removeChild(flower);
+                }
+            }, 10000);
+        }
+
+        // Create floating balloon effect
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Random position, size and color
+            const left = Math.random() * 100;
+            const size = Math.random() * 30 + 20;
+            const colors = ['#ff00cc', '#3333ff', '#00ff99', '#ffcc00', '#ff9900'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            balloon.style.left = `${left}%`;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.25}px`;
+            balloon.style.background = `radial-gradient(circle at 30% 30%, ${color}, ${color}80)`;
+            balloon.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            
+            balloonContainer.appendChild(balloon);
+            
+            // Remove balloon after animation completes
+            setTimeout(() => {
+                if (balloon.parentNode) {
+                    balloon.parentNode.removeChild(balloon);
+                }
+            }, 20000);
+        }
+
+        // Start celebration effects
+        function startCelebrationEffects() {
+            // Create initial effects
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createConfetti(), i * 200);
+                setTimeout(() => createFlower(), i * 300);
+                setTimeout(() => createBalloon(), i * 500);
+            }
+            
+            // Continue creating effects at intervals
+            setInterval(createConfetti, 300);
+            setInterval(createFlower, 500);
+            setInterval(createBalloon, 1000);
+        }
+
+        // Handle reveal button click
+        revealButton.addEventListener('click', function() {
+            // Start music
+            navratriMusic.play().catch(e => {
+                console.log("Audio play failed:", e);
+                // Auto-play might be blocked by browser policy
+                // We'll proceed with celebration anyway
+            });
+            
+            // Slide up and fade out landing screen
+            landingScreen.style.opacity = '0';
+            landingScreen.style.transform = 'translateY(-100%)';
+            
+            // After animation, hide landing screen and show celebration screen
+            setTimeout(() => {
+                landingScreen.style.display = 'none';
+                celebrationScreen.style.display = 'flex';
+                
+                // Fade in celebration screen
+                setTimeout(() => {
+                    celebrationScreen.style.opacity = '1';
+                }, 100);
+                
+                // Start celebration effects
+                startCelebrationEffects();
+            }, 1500);
+        });
+
+        // Handle input changes
+        nameInput.addEventListener('input', updateGreeting);
+        messageInput.addEventListener('input', updateGreeting);
+
+        // Handle WhatsApp sharing
+        shareButton.addEventListener('click', function() {
+            const name = nameInput.value.trim() || 'Someone';
+            const message = messageInput.value.trim() || 'आपको अंतिम नवरात्रि की बहुत बहुत बधाई';
+            
+            const shareText = `${name} ki taraf se: ${message}`;
+            const encodedText = encodeURIComponent(shareText);
+            const currentURL = encodeURIComponent(window.location.href.split('?')[0]);
+            
+            const whatsappURL = `https://wa.me/?text=${encodedText}%0A%0A${currentURL}?name=${encodeURIComponent(name)}&msg=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Handle image error
+        navratriGif.addEventListener('error', function() {
+            // If the GIF fails to load, create a placeholder with festive colors
+            this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmYwMGNjO3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMzNmZjtzdG9wLW9wYWNpdHk6MSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBmZjk5O3N0b3Atb3BhY2l0eToxIiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkaWVudCkiIC8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OYXZyYXRyaSBHSUYgTm90IEZvdW5kPC90ZXh0Pgo8L3N2Zz4K';
+            this.alt = "Navratri Celebration Placeholder";
+        });
+
+        // Initialize the page
+        initializeFromURL();
+        
+        // Display creator credit
+        console.log("Made By Ankul");
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7b98cc5d6c6b34adee3bf6fc17116e3d',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7b98cc5d6c6b34adee3bf6fc17116e3d/invoke.js"></script>
